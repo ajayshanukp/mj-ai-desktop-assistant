@@ -1,0 +1,86 @@
+{
+  "name": "mj-ai-voice-assistant",
+  "private": true,
+  "version": "3.2.0",
+  "author": "AJAY",
+  "description": "MJ AI Voice Assistant desktop application",
+  "main": "electron-main.cjs",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx server.ts",
+    "test": "tsc -p tsconfig.server.json && node -e \"require('fs').copyFileSync('server-package.json','dist-server/package.json')\" && node --test tests/core.test.cjs tests/screen-share.test.cjs tests/desktop-files.test.cjs",
+    "test:smoke": "npm run lint && npm run build",
+    "verify": "npm test && npm run test:smoke",
+    "build": "vite build --configLoader runner && tsc -p tsconfig.server.json && node -e \"require('fs').copyFileSync('server-package.json','dist-server/package.json')\"",
+    "start": "node dist-server/server.js",
+    "preview": "vite preview",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "lint": "tsc --noEmit",
+    "desktop": "npm run build && electron .",
+    "dist:win": "npm run build && electron-builder --win nsis"
+  },
+  "dependencies": {
+    "@google/genai": "^2.12.0",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "node-telegram-bot-api": "^1.2.0",
+    "ws": "^8.21.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^8.5.0",
+    "@capacitor/cli": "^8.5.0",
+    "@capacitor/core": "^8.5.0",
+    "@tailwindcss/vite": "^4.1.14",
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.14.0",
+    "@types/node-telegram-bot-api": "^0.64.15",
+    "@types/ws": "^8.18.1",
+    "@vitejs/plugin-react": "^5.0.4",
+    "autoprefixer": "^10.4.21",
+    "electron": "^44.1.0",
+    "electron-builder": "^26.15.3",
+    "esbuild": "^0.25.0",
+    "lucide-react": "^0.546.0",
+    "motion": "^12.23.24",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "tailwindcss": "^4.1.14",
+    "tsx": "^4.21.0",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.3"
+  },
+  "build": {
+    "appId": "com.ajayshanu.mj.desktop",
+    "productName": "MJ AI",
+    "artifactName": "MJ AI Setup ${version}.${ext}",
+    "asar": true,
+    "toolsets": {
+      "nsis": "1.2.1"
+    },
+    "electronDownload": {
+      "cache": "../electron-cache"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-server/**/*",
+      "electron-main.cjs",
+      "electron-preload.cjs",
+      "desktop-screen-share.cjs",
+      "mj-desktop-files.cjs",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "MJ AI"
+    },
+    "directories": {
+      "output": "release"
+    }
+  }
+}

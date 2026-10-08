@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "outDir": "dist-server",
+    "rootDir": ".",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "sourceMap": true,
+    "declaration": false
+  },
+  "include": [
+    "server.ts",
+    "memoryManager.ts",
+    "conversationManager.ts",
+    "core/**/*.ts",
+    "telegramBot.ts",
+    "src/reminderManager.ts",
+    "src/fileManager.ts",
+    "src/lib/assistantName.ts",
+    "src/services/api/**/*.ts"
+  ]
+}
